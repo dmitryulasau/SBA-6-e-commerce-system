@@ -3,9 +3,9 @@
 ## How to setup
 
 ```
-git clone https://github.com/dmitryulasau/LAB-6-e-commerce-system.git
+git clone https://github.com/dmitryulasau/SBA-6-e-commerce-system.git
 
-cd LAB-6-e-commerce-system-main
+cd SBA-6-e-commerce-system-main
 
 npm install
 
