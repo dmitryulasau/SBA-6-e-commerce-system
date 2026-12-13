@@ -1,5 +1,6 @@
 import type { ProductInfo } from "../models/Product.js";
 import { Product } from "../models/Product.js";
+import { APIError, handleError } from "../utils/errorHandler.js";
 
 const url: string =
   "https://dummyjson.com/products?limit=4&select=title,description,category,thumbnail,price,discountPercentage";
@@ -12,7 +13,7 @@ async function getProducts<G>(url: string): Promise<G> {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(`Error to load data: ${response.status}`);
+    throw new APIError("Could not load data", response.status);
   }
 
   return (await response.json()) as G;
@@ -28,4 +29,4 @@ async function getProductList(): Promise<Product[]> {
 
 getProductList()
   .then((products) => console.log(products))
-  .catch((error) => console.error("Error: ", error));
+  .catch(handleError);
