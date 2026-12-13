@@ -47,21 +47,3 @@ export class Product {
     return dicountedPrice + taxAmount;
   }
 }
-
-const url: string = "https://dummyjson.com/products?limit=4";
-
-async function getProducts<G>(url: string): Promise<G> {
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error(`Error to load data: ${response.status}`);
-  }
-
-  return (await response.json()) as G;
-}
-
-getProducts<ProductInfo>(url)
-  .then((product) => {
-    console.log(product);
-  })
-  .catch((error) => console.log(error.message));
