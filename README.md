@@ -14,9 +14,9 @@ npm start
 
 ## About the project
 
-- How you implemented TypeScript features and OOP principles.
-- The challenges you encountered and how you overcame them.
-- How you handled asynchronous operations and error management.
+I created a `Product` class to keep product data and price methods together. I used TypeScript interfaces and types to catch mistakes early and split the code into separate files to keep it organized.
+
+I used `async/await` to fetch data and `try/catch` to handle errors. I also made a custom error class and tested it by requesting a product that doesn't exist.
 
 ### Questions?
 

@@ -19,14 +19,19 @@ async function getProducts<G>(url: string): Promise<G> {
   return (await response.json()) as G;
 }
 
-async function getProductList(): Promise<Product[]> {
+export async function getProductList(): Promise<Product[]> {
   const data = await getProducts<ProductsResponse>(url);
-  console.log(data);
+  //   console.log(data);
   const productList = data.products.map((item) => new Product(item));
 
   return productList;
 }
 
-getProductList()
-  .then((products) => console.log(products))
-  .catch(handleError);
+export async function getProductById(id: number): Promise<Product> {
+  const item = await getProducts<ProductInfo>(`https://dummyjson.com/products/${id}`);
+  return new Product(item);
+}
+
+// getProductList()
+//   .then((products) => console.log(products))
+//   .catch(handleError);
